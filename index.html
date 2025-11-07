@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista zadan</title>
+</head>
+<body>
+
+<main>
+    <h1>Lista zadan</h1>
+
+    <section>
+        <label for="search">Szukaj zadania:</label>
+        <input
+                type="text"
+                id="search"
+                placeholder="Wpisz wyraz do wyszukania"
+        >
+    </section>
+
+    <ul id="task-list">
+        <li>
+            <span class="task-text">Zadanie:</span>
+            <span class="task-deadline">Deadline: 2025-07-11 12:00</span>
+            <button class="delete-btn">Usun</button>
+        </li>
+    </ul>
+
+    <section>
+        <h2>Dodaj nowe zadanie</h2>
+
+        <label for="new-task-text">Opis zadania:</label>
+        <input
+                type="text"
+                id="new-task-text"
+                maxlength="255"
+                placeholder="Opis zadania"
+        >
+
+        <button id="add-task-btn">Dodaj zadanie</button>
+    </section>
+
+</main>
+
+<script src="javascript.js"></script>
+
+</body>
+</html>
