@@ -2,47 +2,154 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Lista zadan</title>
+    <title>Puzzle z mapy z danej lokalizacji</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        * {
+            box-sizing: inherit;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-right: 1px solid #0d00ff;
+        }
+
+        #map {
+            flex: 1;
+            min-height: 300px;
+            border: 1px solid #0d00ff;
+            display: none;
+        }
+
+        .controls {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .controls button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        #coords {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+        }
+
+        #puzzle-board {
+            flex: 0 0 auto;
+            width: 512px;
+            height: 512px;
+            border: 2px solid #333;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            margin: 0 auto 10px auto;
+            background: #eee;
+        }
+
+        .puzzle-cell {
+            border: 1px dashed #aaa;
+            position: relative;
+        }
+
+        #puzzle-pieces {
+            flex: 1;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .puzzle-piece {
+            width: 128px;
+            height: 128px;
+            background-size: 512px 512px;
+            background-repeat: no-repeat;
+            border: 1px solid #ff0000;
+            cursor: grab;
+        }
+
+        .puzzle-piece.dragging {
+            opacity: 0.6;
+        }
+
+        .puzzle-cell.over {
+            background-color: rgba(0, 150, 0, 0.1);
+        }
+
+        .puzzle-cell.correct {
+            outline: 2px solid green;
+        }
+
+        #status {
+            margin-top: 5px;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Leaflet-image -->
+    <script src="https://unpkg.com/leaflet-image/leaflet-image.js"></script>
+
+    <!-- nasz kod -->
+    <script src="app.js" defer></script>
 </head>
 <body>
+<div class="container">
+    <div class="left-panel">
+        <div id="map"></div>
 
-<main>
-    <h1>Lista zadan</h1>
+        <div class="controls">
+            <button id="btn-geolocation">Zezwol na lokalizacje</button>
+            <button id="btn-notifications">Zezwol na powiadomienia</button>
+            <button id="btn-my-location">Pobierz moja lokalizacja</button>
+            <button id="btn-download-map">Pobierz mape do puzzli</button>
+        </div>
 
-    <section>
-        <label for="search">Szukaj zadania:</label>
-        <input
-                type="text"
-                id="search"
-                placeholder="Wpisz wyraz do wyszukania"
-        >
-    </section>
+        <div id="coords">Wspolrzedne geograficzne: nie otrzymano</div>
+    </div>
 
-    <ul id="task-list">
-        <li>
-            <span class="task-text">Zadanie:</span>
-            <span class="task-deadline">Deadline: 2025-07-11 12:00</span>
-            <button class="delete-btn">Usun</button>
-        </li>
-    </ul>
+    <div class="right-panel">
+        <div id="puzzle-board"></div>
+        <div id="status"></div>
+        <div id="puzzle-pieces"></div>
+    </div>
+</div>
 
-    <section>
-        <h2>Dodaj nowe zadanie</h2>
-
-        <label for="new-task-text">Opis zadania:</label>
-        <input
-                type="text"
-                id="new-task-text"
-                maxlength="255"
-                placeholder="Opis zadania"
-        >
-
-        <button id="add-task-btn">Dodaj zadanie</button>
-    </section>
-
-</main>
-
-<script src="javascript.js"></script>
-
+<canvas id="hidden-canvas" width="512" height="512" style="display:none;"></canvas>
 </body>
 </html>
