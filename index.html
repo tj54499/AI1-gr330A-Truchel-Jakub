@@ -2,47 +2,27 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Lista zadan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Spokojne TORNADO" - aplikacja pogodowa</title>
+    <link rel="stylesheet" href="styl-pogoda.css">
 </head>
 <body>
+<div class="container">
+    <h1>"Spokojne TORNADO" - aplikacja pogodowa</h1>
 
-<main>
-    <h1>Lista zadan</h1>
+    <input type="text" id="locationInput" placeholder="Tutaj wpisz Twoje miasto">
+    <button id="searchButton">Szukaj</button>
 
-    <section>
-        <label for="search">Szukaj zadania:</label>
-        <input
-                type="text"
-                id="search"
-                placeholder="Wpisz wyraz do wyszukania"
-        >
-    </section>
 
-    <ul id="task-list">
-        <li>
-            <span class="task-text">Zadanie:</span>
-            <span class="task-deadline">Deadline: 2025-07-11 12:00</span>
-            <button class="delete-btn">Usun</button>
-        </li>
-    </ul>
+    <div class="weather-info">
+        <h2 id="location"></h2>
+        <p id="temperature"></p>
+        <p id="description"></p>
+    </div>
 
-    <section>
-        <h2>Dodaj nowe zadanie</h2>
+    <div id="forecast"></div>
+</div>
 
-        <label for="new-task-text">Opis zadania:</label>
-        <input
-                type="text"
-                id="new-task-text"
-                maxlength="255"
-                placeholder="Opis zadania"
-        >
-
-        <button id="add-task-btn">Dodaj zadanie</button>
-    </section>
-
-</main>
-
-<script src="javascript.js"></script>
-
+<script src="pogoda.js"></script>
 </body>
 </html>
